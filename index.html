@@ -1243,7 +1243,7 @@ HEROES.forEach(h=>{if(h.id==='zeno')h.sn='でんせつ';});
 Object.defineProperty(SPECIES.hero,'n',{get(){const H=heroDef();return H.sn||H.n},enumerable:true,configurable:true});
 function heroDef(id){id=id||(typeof G!=='undefined'&&G&&G.hero)||'brave';return HEROES.find(h=>h.id===id)||HEROES[0];}
 function heroOk(h){try{return h.need();}catch(e){return h.id==='brave';}}
-function checkHeroes(){G.hu=G.hu||['brave'];const n=HEROES.filter(h=>heroOk(h)&&!G.hu.includes(h.id));n.forEach(h=>{G.hu.push(h.id);G.hv=G.hv||{};if(!G.hv[h.id])G.hv[h.id]={lv:heroLv('brave'),exp:0};});return n;}
+function checkHeroes(){G.hu=G.hu||['brave'];const n=HEROES.filter(h=>heroOk(h)&&!G.hu.includes(h.id));n.forEach(h=>{G.hu.push(h.id);G.hv=G.hv||{};if(!G.hv[h.id])G.hv[h.id]={lv:heroLv(G.hero||'brave'),exp:0};});return n;}
 function wpSvg(k,p){if(k==='staff')return `<rect x="80" y="8" width="5" height="88" rx="2" fill="#8d6e63" stroke="#4e342e" stroke-width="1.5" transform="rotate(10 82 50)"/><circle cx="88" cy="8" r="8" fill="${p.scarf}" stroke="#fff" stroke-width="2"/>`;
  if(k==='cross')return `<rect x="80" y="8" width="5" height="88" rx="2" fill="#cfd8dc" stroke="#78909c" stroke-width="1.5" transform="rotate(10 82 50)"/><rect x="80" y="-2" width="18" height="6" rx="2" fill="#ffd166" stroke="#8a6d00"/><rect x="86" y="-8" width="6" height="18" rx="2" fill="#ffd166" stroke="#8a6d00"/>`;
  if(k==='dagger')return `<rect x="74" y="36" width="6" height="40" rx="2" fill="#e8f0f8" stroke="#8aa0b8" stroke-width="1.5" transform="rotate(28 77 36)"/><rect x="20" y="36" width="6" height="40" rx="2" fill="#e8f0f8" stroke="#8aa0b8" stroke-width="1.5" transform="rotate(-28 23 36)"/>`;
@@ -1478,7 +1478,7 @@ function muteLabel(){document.querySelectorAll('.mutebtn').forEach(b=>b.textCont
 let G=null,tab='party',selFuse=[],relConfirm=null;
 const mon=id=>G.mons.find(m=>m.id===id);
 const need=lv=>6+lv*lv;
-const FZMAX=100,fzTx=m=>m&&m.fz>0?' +'+m.fz+(m.fz>=FZMAX?'👑':''):'',fzK=m=>1+Math.min(FZMAX,m.fz||0)*.0025;
+const FZMAX=100,fzTx=m=>m&&m.fz>0?' +'+m.fz+(m.fz>=FZMAX?'👑':''):'',fzK=m=>1+Math.min(FZMAX,m.fz||0)*.005;
 function stats(m){const s=SPECIES[m.sp],b=famOf(s.fam).b,r=m.er||s.rank,k=(m.sp==='hero'||s.ha?(1+(Math.min(m.lv,60)-1)*.12+Math.max(0,m.lv-60)*.06)*({zeno:1.12,ark:1.06,kami:1.2}[s.ha||(typeof G!=='undefined'&&G&&G.hero)||'']||1):1+(m.lv-1)*.1)*fzK(m)*(m.sp==='oni'?1.25:1),p=m.plus||{};
  const R={hp:Math.round((30+r*22)*b[0]*k)+(p.hp||0),atk:Math.round((10+r*7)*b[1]*k)+(p.atk||0),def:Math.round((8+r*6)*b[2]*k)+(p.def||0),
  spd:Math.round((8+r*5)*b[3]*k)+(p.spd||0),mp:Math.round((8+r*6)*b[4]*(1+(m.lv-1)*.05)*fzK(m))+(p.mp||0)};
@@ -1608,7 +1608,7 @@ function heroRankFx(m,r0,r,o,n,capO){const d=document.createElement('div');d.id=
  se('win');[300,700,1100].forEach(t=>setTimeout(()=>se('lvup'),t));setTimeout(()=>se('win'),1500);setTimeout(end,12000);}
 function heroRename(){const H=heroDef();if(H.id!=='brave')return;openSheet(`<div class="center"><div style="display:flex;justify-content:center">${heroArt(90,H.id)}</div><div class="nm" style="font-size:18px">なまえをかえる</div><div class="sub">いまの名前：${H.n}</div><input id="hnin" maxlength="8" value="${H.n.replace(/"/g,'')}" style="margin:10px 0;padding:10px 12px;font-size:18px;width:80%;border-radius:12px;border:2px solid #7ab;text-align:center;background:#fff;color:#223"><div class="sub">8文字まで／からっぽで元の名前（${H.n0}）にもどる</div><div class="opts" style="justify-content:center;margin-top:10px"><button class="pri" onclick="heroRenameSet()">けってい</button></div></div>`,1);setTimeout(()=>{const e=document.getElementById('hnin');if(e){e.focus();e.select();}},80);}
 function heroRenameSet(){const e=document.getElementById('hnin'),v=((e&&e.value)||'').replace(/[<>&"']/g,'').trim().slice(0,8),H=heroDef();if(H.id!=='brave')return;G.hnm=G.hnm||{};if(!v||v===H.n0)delete G.hnm[H.id];else G.hnm[H.id]=v;save();se('lvup');closeSheet();const d=lastDet;home();if(d)detail(d[0],d[1]);}
-function heroSwitch(id){const m=G.mons.find(x=>x.sp==='hero'),old=G.hero||'brave';if(!m||old===id){G.hero=id;return;}const bl=heroLv('brave');G.hv=G.hv||{};G.hv[old]={lv:m.lv,exp:m.exp};const n=G.hv[id]||{lv:bl,exp:0};m.lv=n.lv;m.exp=n.exp;G.hero=id;const st=stats(m);m.hp=st.hp;m.mp=st.mp;}
+function heroSwitch(id){const m=G.mons.find(x=>x.sp==='hero'),old=G.hero||'brave';if(!m||old===id){G.hero=id;return;}const bl=m.lv;G.hv=G.hv||{};G.hv[old]={lv:m.lv,exp:m.exp};const n=G.hv[id]||{lv:bl,exp:0};m.lv=n.lv;m.exp=n.exp;G.hero=id;const st=stats(m);m.hp=st.hp;m.mp=st.mp;}
 function heroLv(id){const m=G.mons.find(x=>x.sp==='hero');if(m&&(G.hero||'brave')===id)return m.lv;return ((G.hv||{})[id]||{lv:1}).lv;}
 function setHero(id){if(!G.hu.includes(id))return;heroSwitch(id);save();const d=lastDet;home();if(d)detail(d[0],d[1]);}
 function hDexSheet(id){const h=HEROES.find(x=>x.id===id),ok=(G.hu||['brave']).includes(id);openSheet(`<div class="center"><div style="display:flex;justify-content:center;${ok?'':'filter:brightness(0) opacity(.45)'}">${heroArt(130,id)}</div><div class="nm" style="font-size:20px">${ok?h.n:'？？？'}</div>${ok?`<div class="sub" style="color:#ffe9a8;font-weight:800">ヒーローLv ${heroLv(id)}</div>`:''}</div>${ok?`<div class="sub center" style="margin-top:8px">必殺技：<b>${h.sk}</b><br>${h.d}<br>👑 リーダースキル：<b>${lsTx(id)}</b></div><div class="opts" style="justify-content:center;margin-top:10px"><button class="pri" ${heroDef().id===id?'disabled':''} onclick="setHero('${id}');closeSheet()">${heroDef().id===id?'選択中':'このヒーローにする'}</button></div>`:`<div class="sub center" style="margin-top:10px">解放条件：${h.nd}</div>`}`);}
@@ -2182,7 +2182,7 @@ UNIQ.push({a:'nushi10',b:'*10',r:'oni',min:0});
 const uniqOf=(a,b)=>UNIQ.find(u=>(u.b==='*10'?((a.sp===u.a&&isMax10(b))||(b.sp===u.a&&isMax10(a))):((u.a===a.sp&&u.b===b.sp)||(u.a===b.sp&&u.b===a.sp)))&&a.lv+b.lv>=u.min&&(SPECIES[u.r]?SPECIES[u.r].rank:9)<=fuseCap());
 const fa=x=>x.af||x.fam;
 const fuseCap=()=>{const n=G.areaClear||0;return n<3?3:n<6?4:n<9?5:twA()<3?6:twA()<4?7:finH()?10:9;};
-function fusePreview(a,b){const A=SPECIES[a.sp],B=SPECIES[b.sp];{const u=uniqOf(a,b);if(u)return SPECIES[u.r];}let fam;
+function fusePreview(a,b){const A=SPECIES[a.sp],B=SPECIES[b.sp];{const u=uniqOf(a,b);if(u)return SPECIES[u.r];}if(Math.max(A.rank,B.rank)>fuseCap())return B.rank>A.rank?B:A;let fam;
  if(fa(A)===fa(B))fam=fa(A);else if(fa(A)==='jelly')fam=fa(B);else if(fa(B)==='jelly')fam=fa(A);
  else fam=FUSE[[fa(A),fa(B)].sort().join('+')]||(A.rank>=B.rank?fa(A):fa(B));
  let rank=fa(A)===fa(B)?Math.max(A.rank,B.rank)+1:Math.ceil((A.rank+B.rank)/2)+(a.lv+b.lv>=20?1:0);
@@ -2439,7 +2439,7 @@ async function oniStart(){if(!oniOpen()||AL||trip||dg)return;healAll();retireNow
  else{save();tab='explore';home(r==='lose'?'💫 鬼神にやぶれた…（ホームで全回復）':'');}}
 /* ---------- 記念クエスト2：しんりゅうの試練（WAVE4の連戦。鬼神の試練クリアで出現） ---------- */
 const RUSHSP=['nushi8','nushi9','godgold','nushi10'];
-const RUSHST=[{hp:18000,atk:950,def:900,spd:850,mp:99999},{hp:24000,atk:1100,def:950,spd:880,mp:99999},{hp:30000,atk:1200,def:1000,spd:900,mp:99999},{hp:44000,atk:1300,def:1050,spd:920,mp:99999}];
+const RUSHST=[{hp:70000,atk:1250,def:1050,spd:920,mp:99999},{hp:80000,atk:1350,def:1100,spd:940,mp:99999},{hp:90000,atk:1450,def:1150,spd:960,mp:99999},{hp:110000,atk:1600,def:1200,spd:980,mp:99999}];
 const rushOpen=()=>!!G.oni;
 function rushCard(){if(!rushOpen())return '';const dn=!!G.rush;return `<div class="area q${dn?' clr':''}" style="border:2px solid #ffd45a;background:linear-gradient(135deg,rgba(20,40,110,.55),rgba(110,40,120,.5))"><div><div class="nm">🐲 しんりゅうの試練 ${dn?'<span class="clrb">CLEAR</span>':'<span style="color:#ffe08a;font-size:12px">記念クエスト</span>'}</div><div class="sub">${dn?'称号【神龍マスター】を手に入れた！（何度でも再挑戦できます。倍速も使えます）':'WAVE4まで、しろ→くろ→きん→レインボーしんりゅうと連戦！WAVEの間、HPとMPは回復しない。'}</div><div class="sub" style="color:#ffd9a0;margin-top:2px">推奨：★10 Lv100 ＋100 のパーティ</div></div><span class="abt"><button class="pri${dn?'':' red'}" onclick="rushAsk()">挑戦</button></span></div>`;}
 function rushAsk(){if(!rushOpen())return;if(!G.party.some(id=>mon(id).hp>0)){home('みんな疲れている…');return;}askYes('🐲 しんりゅうの試練',`WAVE4まで、しろ→くろ→きん→レインボーしんりゅうと連戦します。<br>WAVEの間、HPとMPは回復しません。全滅しても失うものはありません。${G.rush?'<br>（クリア済み：報酬はもらえません。倍速が使えます）':''}`,'挑む','rushStart()');}
