@@ -870,6 +870,21 @@ body:has(.tabs) .botblur{display:block}
   .ttl .tin{padding-left:16px!important;padding-right:16px!important}
   .pslots{max-width:480px!important;margin-left:auto!important;margin-right:auto!important}
 }
+
+/* --- Duoレイアウトv5 2026-12-16: タイトルボタンが .tin の中にあるのに狭い問題を直接直す --- */
+/* 原因: タイトルのボタンは .tbtns( .tin の中)にあるが、全体の button ルール(flex:1 1 calc(50%-5px)等)が
+   効いて幅が縮んでいた。ボタン自体に flex:none + width:100% を当て、.tbtns の横マージンも消す。
+   .tin は min-width:100% で縮まないようにする。開いて横ではパネル上部の編成ボタンが
+   システム表示に少しかかるので .ph に右余白を入れる。パーティ枠は width:100% でパネルいっぱいに */
+@media (min-width:360px) and (max-width:420px),(min-width:620px) and (max-width:720px),(min-width:900px) and (max-width:1000px){
+  .ttl .tin{min-width:100%!important}
+  .ttl .tbtns{width:100%!important;margin-left:0!important;margin-right:0!important;padding-left:16px!important;padding-right:16px!important;box-sizing:border-box!important}
+  .ttl .tbtns button{flex:none!important;width:100%!important;max-width:none!important}
+  .pslots{width:100%!important}
+}
+@media (min-width:900px) and (max-width:1000px){
+  .pan .ph{padding-right:64px!important}
+}
 </style>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0295f94ef5e640a3aa1f90f1f0764e6b"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -3265,7 +3280,7 @@ titleView();
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 /* Duo診断用 v8: バージョンと画面幅を右下に固定表示(レイアウト確定後に消す) */
-(function(){var d=document.createElement('div');d.id='duover';d.style.cssText='position:fixed;right:8px;bottom:6px;z-index:9999;font-size:10px;color:#8fa0d8;pointer-events:none;text-shadow:0 1px 2px #000';document.body.appendChild(d);function u(){d.textContent='v9 '+innerWidth+'x'+innerHeight;}u();addEventListener('resize',u);addEventListener('orientationchange',function(){setTimeout(u,300);});})();
+(function(){var d=document.createElement('div');d.id='duover';d.style.cssText='position:fixed;right:8px;bottom:6px;z-index:9999;font-size:10px;color:#8fa0d8;pointer-events:none;text-shadow:0 1px 2px #000';document.body.appendChild(d);function u(){d.textContent='v10 '+innerWidth+'x'+innerHeight;}u();addEventListener('resize',u);addEventListener('orientationchange',function(){setTimeout(u,300);});})();
 </script>
 </body>
 </html>
