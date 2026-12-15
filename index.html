@@ -816,7 +816,7 @@ body:has(.tabs) .botblur{display:block}
 
 /* --- Duoレイアウト 2026-12-16: 画面いっぱいに使う・真ん中に置く・下帯を消す --- */
 /* 閉じて縦(440-520): 480pxの柱をやめて画面いっぱいに広げる。右の空きと左寄りを直す */
-@media (min-width:440px) and (max-width:520px){
+@media (min-width:360px) and (max-width:420px){
   #app{max-width:100%!important;width:100%!important}
   .ttl .tin{max-width:100%!important}
   .tabs{width:100%!important;max-width:100%!important}
@@ -849,13 +849,26 @@ body:has(.tabs) .botblur{display:block}
 }
 /* 開いて縦・横: パーティ枠(.tiles)は480pxのまま真ん中に置く(間延び防止)。ボックス(.tiles.mini)だけ広い幅を使う */
 @media (min-width:620px) and (max-width:720px),(min-width:900px) and (max-width:1000px){
-  .tiles{max-width:480px!important;margin-left:auto!important;margin-right:auto!important}
   .ttl .tin{max-width:640px!important;margin-left:auto!important;margin-right:auto!important}
 }
 
 /* --- Duoレイアウトv3 2026-12-16: タイトルが画面より高いと下が見切れるのでスクロール可能に --- */
 @media (pointer:coarse){
   .ttl{overflow-y:auto!important}
+}
+
+/* --- Duoレイアウトv4 2026-12-16: v8で測った本当の幅に合わせる --- */
+/* 実測: 閉じて縦 382x678 / 開いて縦 669x869 / 開いて横 951x669。
+   閉じての帯 440-520 は実幅382に合わず当たっていなかった(360-420に修正)。
+   左寄りの原因: 右のセーフエリアが大きい(閉じて約40px)せいで #app の右パディングだけ広がり、
+   中身が左に寄っていた。#app と .tin の左右パディングを同じにして中身を真ん中に置く。
+   ピルをよけるのは上部のボタン(.bar/.tm)だけがやる(そちらは別ルールで右に寄せてある)。
+   パーティの枠は .pslots(旧 .tiles ではない)なので、そちらを480pxに。旧 .tiles 制限はボックスを
+   狭めていたので外した */
+@media (min-width:360px) and (max-width:420px),(min-width:620px) and (max-width:720px),(min-width:900px) and (max-width:1000px){
+  #app{padding-left:14px!important;padding-right:14px!important}
+  .ttl .tin{padding-left:16px!important;padding-right:16px!important}
+  .pslots{max-width:480px!important;margin-left:auto!important;margin-right:auto!important}
 }
 </style>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0295f94ef5e640a3aa1f90f1f0764e6b"}'></script><!-- End Cloudflare Web Analytics -->
@@ -3252,7 +3265,7 @@ titleView();
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
 /* Duo診断用 v8: バージョンと画面幅を右下に固定表示(レイアウト確定後に消す) */
-(function(){var d=document.createElement('div');d.id='duover';d.style.cssText='position:fixed;right:8px;bottom:6px;z-index:9999;font-size:10px;color:#8fa0d8;pointer-events:none;text-shadow:0 1px 2px #000';document.body.appendChild(d);function u(){d.textContent='v8 '+innerWidth+'x'+innerHeight;}u();addEventListener('resize',u);addEventListener('orientationchange',function(){setTimeout(u,300);});})();
+(function(){var d=document.createElement('div');d.id='duover';d.style.cssText='position:fixed;right:8px;bottom:6px;z-index:9999;font-size:10px;color:#8fa0d8;pointer-events:none;text-shadow:0 1px 2px #000';document.body.appendChild(d);function u(){d.textContent='v9 '+innerWidth+'x'+innerHeight;}u();addEventListener('resize',u);addEventListener('orientationchange',function(){setTimeout(u,300);});})();
 </script>
 </body>
 </html>
