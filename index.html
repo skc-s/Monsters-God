@@ -840,6 +840,18 @@ body:has(.tabs) .botblur{display:block}
   body{display:block!important}
   .tabs{bottom:0!important;border-radius:0!important}
 }
+
+/* --- Duoレイアウトv2 2026-12-16: 幅の帯に頼らずタッチ端末は全幅に。パーティ枠は元の大きさのまま --- */
+/* 閉じて縦の左寄りの原因: 440-520の帯が実際の幅に合わないと480pxの柱が残る。帯に頼らずタッチは全幅に */
+@media (pointer:coarse){
+  #app{max-width:100%!important;width:100%!important}
+  .ttl .tin{max-width:100%!important;width:100%!important}
+}
+/* 開いて縦・横: パーティ枠(.tiles)は480pxのまま真ん中に置く(間延び防止)。ボックス(.tiles.mini)だけ広い幅を使う */
+@media (min-width:620px) and (max-width:720px),(min-width:900px) and (max-width:1000px){
+  .tiles{max-width:480px!important;margin-left:auto!important;margin-right:auto!important}
+  .ttl .tin{max-width:640px!important;margin-left:auto!important;margin-right:auto!important}
+}
 </style>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0295f94ef5e640a3aa1f90f1f0764e6b"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
