@@ -781,6 +781,20 @@ body:has(.tabs) .botblur{display:block}
 .dfr .bpips{display:flex;align-items:center;gap:4px;margin:0}.dfr .bpips span{margin-left:4px;font-size:12px;white-space:nowrap}.dfr .bpips i{flex:none;display:block;width:14px;height:14px;padding:0;border-radius:50%}
 .dfr button{flex:none;width:104px;padding:9px 0;font-size:13px;text-align:center}
 .dfr.tk{flex-wrap:wrap}.dfr.tk .dbt{flex:1 1 calc(100% - 60px);flex-direction:row;align-items:baseline;gap:8px;white-space:nowrap}.dfr.tk button{flex:1 1 calc(50% - 5px);width:auto;min-width:0;white-space:nowrap}.dfr.tk .dbt b{white-space:nowrap}
+
+/* --- Duo iOSアプデ対応 2026-12-16: 左右セーフエリア (通常iPhoneでは0なので見た目は変わらない) --- */
+#app{padding-left:calc(14px + env(safe-area-inset-left,0px));padding-right:calc(14px + env(safe-area-inset-right,0px))}
+.tabs{padding-left:calc(8px + env(safe-area-inset-left,0px));padding-right:calc(8px + env(safe-area-inset-right,0px))}
+.htip{left:calc(10px + env(safe-area-inset-left,0px));right:calc(10px + env(safe-area-inset-right,0px))}
+#wave{left:calc(12px + env(safe-area-inset-left,0px))}
+#skfloat{left:calc(12px + env(safe-area-inset-left,0px));right:calc(12px + env(safe-area-inset-right,0px))}
+
+/* --- Duo 全画面 2026-12-16: 黒帯なしで全画面で楽しむ (タッチ端末・幅520px以上でのみPCの額縁表示を外す) --- */
+@media (pointer:coarse) and (min-width:520px){
+  body{display:block!important}
+  #app{margin:0 auto!important;height:100dvh!important;min-height:100dvh!important;border-radius:0!important;border:0!important;box-shadow:none!important}
+  .tabs{bottom:0!important;border-radius:0!important}
+}
 </style>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0295f94ef5e640a3aa1f90f1f0764e6b"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
