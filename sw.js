@@ -1,5 +1,5 @@
 // ファイル構成を変えたときは番号を上げる。index.html の中身の更新だけなら変更不要。
-const CACHE = 'mg-v7';
+const CACHE = 'mg-v8';
 const FILES = [
   './',
   './manifest.json',
