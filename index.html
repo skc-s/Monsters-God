@@ -897,6 +897,14 @@ body:has(.tabs) .botblur{display:block}
 @media (min-width:360px) and (max-width:420px),(min-width:440px) and (max-width:520px),(min-width:620px) and (max-width:720px),(min-width:900px) and (max-width:1000px){
   .tabs{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))!important}
 }
+
+/* --- Duoレイアウトv14 2026-12-16: 開いて縦の可動領域を広げる --- */
+/* 開いて縦(620-720)は669pxあるので、パーティ枠を480→560pxに広げ、ボックスを5→6列にして大画面を使う。
+   パーティを広げすぎるとカードが間延びするので控えめにし、ボックスは列数を増やして中身を多く見せる */
+@media (min-width:620px) and (max-width:720px){
+  .pslots{max-width:560px!important}
+  .tiles.mini{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+}
 </style>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0295f94ef5e640a3aa1f90f1f0764e6b"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -3291,8 +3299,8 @@ titleView();
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
-/* Duo診断用 v13: 閉じての右上ピル重なりと下スワイプ重なりを直す(レイアウト確定後に消す) */
-(function(){var p=document.createElement('div');p.style.cssText='position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);';document.body.appendChild(p);var d=document.createElement('div');d.id='duover';d.style.cssText='position:fixed;right:8px;bottom:70px;z-index:9999;font:10px/1.5 monospace;color:#cfe0ff;background:rgba(5,8,30,.82);border:1px solid rgba(140,160,255,.5);border-radius:8px;padding:6px 8px;pointer-events:none;white-space:pre;text-align:left';document.body.appendChild(d);function n(v){return Math.round(v);}function u(){var app=document.getElementById('app');var cs=app?getComputedStyle(app):null;var ps=getComputedStyle(p);var tin=document.querySelector('.ttl .tin');var tb=document.querySelector('.ttl .tbtns');var psl=document.querySelector('.pslots');var b360=matchMedia('(min-width:360px) and (max-width:420px)').matches?1:0;var b440=matchMedia('(min-width:440px) and (max-width:520px)').matches?1:0;var b620=matchMedia('(min-width:620px) and (max-width:720px)').matches?1:0;var b900=matchMedia('(min-width:900px) and (max-width:1000px)').matches?1:0;var pc=matchMedia('(pointer:coarse)').matches?1:0;d.textContent=['v13 '+innerWidth+'x'+innerHeight,'appW '+(app?app.offsetWidth:'-')+' pad '+(cs?n(parseFloat(cs.paddingLeft)):'-')+'/'+(cs?n(parseFloat(cs.paddingRight)):'-'),'sa '+n(parseFloat(ps.paddingLeft))+'/'+n(parseFloat(ps.paddingRight))+'/'+n(parseFloat(ps.paddingTop))+'/'+n(parseFloat(ps.paddingBottom)),'band 360:'+b360+' 440:'+b440+' 620:'+b620+' 900:'+b900+' pc:'+pc,'tin '+(tin?tin.offsetWidth:'-')+' tbtns '+(tb?tb.offsetWidth:'-')+' pslots '+(psl?psl.offsetWidth:'-')].join('\n');}u();addEventListener('resize',u);addEventListener('orientationchange',function(){setTimeout(u,300);});setInterval(u,1000);})();
+/* Duo診断用 v14: 開いて縦の可動領域を広げる(レイアウト確定後に消す) */
+(function(){var p=document.createElement('div');p.style.cssText='position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);';document.body.appendChild(p);var d=document.createElement('div');d.id='duover';d.style.cssText='position:fixed;right:8px;bottom:70px;z-index:9999;font:10px/1.5 monospace;color:#cfe0ff;background:rgba(5,8,30,.82);border:1px solid rgba(140,160,255,.5);border-radius:8px;padding:6px 8px;pointer-events:none;white-space:pre;text-align:left';document.body.appendChild(d);function n(v){return Math.round(v);}function u(){var app=document.getElementById('app');var cs=app?getComputedStyle(app):null;var ps=getComputedStyle(p);var tin=document.querySelector('.ttl .tin');var tb=document.querySelector('.ttl .tbtns');var psl=document.querySelector('.pslots');var b360=matchMedia('(min-width:360px) and (max-width:420px)').matches?1:0;var b440=matchMedia('(min-width:440px) and (max-width:520px)').matches?1:0;var b620=matchMedia('(min-width:620px) and (max-width:720px)').matches?1:0;var b900=matchMedia('(min-width:900px) and (max-width:1000px)').matches?1:0;var pc=matchMedia('(pointer:coarse)').matches?1:0;d.textContent=['v14 '+innerWidth+'x'+innerHeight,'appW '+(app?app.offsetWidth:'-')+' pad '+(cs?n(parseFloat(cs.paddingLeft)):'-')+'/'+(cs?n(parseFloat(cs.paddingRight)):'-'),'sa '+n(parseFloat(ps.paddingLeft))+'/'+n(parseFloat(ps.paddingRight))+'/'+n(parseFloat(ps.paddingTop))+'/'+n(parseFloat(ps.paddingBottom)),'band 360:'+b360+' 440:'+b440+' 620:'+b620+' 900:'+b900+' pc:'+pc,'tin '+(tin?tin.offsetWidth:'-')+' tbtns '+(tb?tb.offsetWidth:'-')+' pslots '+(psl?psl.offsetWidth:'-')].join('\n');}u();addEventListener('resize',u);addEventListener('orientationchange',function(){setTimeout(u,300);});setInterval(u,1000);})();
 </script>
 </body>
 </html>
