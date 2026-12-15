@@ -813,6 +813,33 @@ body:has(.tabs) .botblur{display:block}
   #app{margin:0 auto!important;height:100dvh!important;min-height:100dvh!important;border-radius:0!important;border:0!important;box-shadow:none!important}
   .tabs{bottom:0!important;border-radius:0!important}
 }
+
+/* --- Duoレイアウト 2026-12-16: 画面いっぱいに使う・真ん中に置く・下帯を消す --- */
+/* 閉じて縦(440-520): 480pxの柱をやめて画面いっぱいに広げる。右の空きと左寄りを直す */
+@media (min-width:440px) and (max-width:520px){
+  #app{max-width:100%!important;width:100%!important}
+  .ttl .tin{max-width:100%!important}
+  .tabs{width:100%!important;max-width:100%!important}
+}
+/* 開いて縦(620-720): 幅640pxに広げて、パーティもボックスも大きく。ボックスは5列に */
+@media (min-width:620px) and (max-width:720px){
+  #app{max-width:640px!important}
+  .ttl .tin{max-width:640px!important}
+  .tabs{width:min(640px,100%)!important}
+  .tiles.mini{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+}
+/* 開いて横(900-1000): 幅880pxに広げて、ボックスは6列に。タイトルは640pxのまま真ん中に置く */
+@media (min-width:900px) and (max-width:1000px){
+  #app{max-width:880px!important}
+  .ttl .tin{max-width:640px!important}
+  .tabs{width:min(880px,100%)!important}
+  .tiles.mini{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+}
+/* 下帯対策(Duo全幅): 下のタブを#appと同じ幅にして一番下に付け、左右と下の暗い余白をなくす */
+@media (min-width:440px) and (max-width:520px),(min-width:620px) and (max-width:720px),(min-width:900px) and (max-width:1000px){
+  body{display:block!important}
+  .tabs{bottom:0!important;border-radius:0!important}
+}
 </style>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0295f94ef5e640a3aa1f90f1f0764e6b"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
