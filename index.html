@@ -795,6 +795,24 @@ body:has(.tabs) .botblur{display:block}
   #app{margin:0 auto!important;height:100dvh!important;min-height:100dvh!important;border-radius:0!important;border:0!important;box-shadow:none!important}
   .tabs{bottom:0!important;border-radius:0!important}
 }
+
+/* --- Duo最適化 2026-12-16: ボタンがシステム表示に隠れない・黒帯なし・レイアウト崩れ防止 --- */
+/* タイトル画面: 左右セーフエリアを入れる */
+.ttl .tin{padding-left:calc(16px + env(safe-area-inset-left,0px));padding-right:calc(16px + env(safe-area-inset-right,0px))}
+.ttl .tm{right:calc(10px + env(safe-area-inset-right,0px))}
+/* ホーム上部バー: 左右セーフエリアを入れる */
+.bar{padding-left:calc(14px + env(safe-area-inset-left,0px));padding-right:calc(14px + env(safe-area-inset-right,0px))}
+/* Duo幅バンド(閉じて縦~466 / 開いて縦~669 / 開いて横~951): 通常のスマホ(390-430px)やPCには影響しない。
+   システム表示がセーフエリアとして報告されなくても、右端から最低56px空けて音ON・上部ボタンが隠れないようにする。
+   max()で、セーフエリアが大きい場合はそちらを優先する */
+@media (min-width:440px) and (max-width:520px),(min-width:620px) and (max-width:720px),(min-width:900px) and (max-width:1000px){
+  .ttl .tm{right:max(56px,calc(10px + env(safe-area-inset-right,0px)))}
+  .ttl .tin{padding-right:max(56px,calc(16px + env(safe-area-inset-right,0px)));padding-left:max(16px,calc(16px + env(safe-area-inset-left,0px)))}
+  .bar{padding-right:max(56px,calc(14px + env(safe-area-inset-right,0px)))}
+  /* 黒帯防止: Duo幅では額縁を外し、#appとタブを画面いっぱいにする(タッチ判定に頼らない) */
+  #app{margin:0 auto!important;height:100dvh!important;min-height:100dvh!important;border-radius:0!important;border:0!important;box-shadow:none!important}
+  .tabs{bottom:0!important;border-radius:0!important}
+}
 </style>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0295f94ef5e640a3aa1f90f1f0764e6b"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
